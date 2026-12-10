@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For all integers $m\\ge 2$ and $n\\ge 1$, let $K_{m,n}$ be the complete bipartite graph with the sink in the part of size $m$.",
+      "id": "domain-and-sink",
+      "lean_fragment": "  ∀ m n : ℕ, (hm : 2 ≤ m) → 1 ≤ n →\n    2 * (alofiDukesRecurrent (completeBipartiteGraph (Fin m) (Fin n)) (Sum.inl ⟨0, by omega⟩)).card ≤\n        n ^ (m - 1) * m ^ n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A stable configuration $c$ assigns an integer $0\\le c(v)<d(v)$ to each vertex $v$ other than the sink, where $d(v)$ is the degree of $v$.",
+      "id": "stable-configurations",
+      "lean_fragment": "abbrev AlofiDukesStable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (s : V) : Type :=\n  (v : {v // v ≠ s}) → Fin (G.degree v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A stable configuration is stochastically recurrent if and only if there is an orientation $O$ of all edges such that $d(v)\\le \\operatorname{in}_O(v)+c(v)$ for every vertex $v$ other than the sink, where $\\operatorname{in}_O(v)$ is its indegree.",
+      "id": "recurrence-criterion",
+      "lean_fragment": "def alofiDukesIsOrientation {V : Type} (G : SimpleGraph V) (O : V → V → Bool) : Prop :=\n  ∀ u v, G.Adj u v → (O u v = true ↔ O v u = false)\n\n/-- The number of edges directed into `v`. -/\ndef alofiDukesIndegree {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (O : V → V → Bool)\n    (v : V) : ℕ :=\n  (univ.filter fun u => G.Adj u v ∧ O u v = true).card\n\n/-- Stable configurations: `0 ≤ c(v) < d(v)` on the non-sink vertices. -/\nabbrev AlofiDukesStable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (s : V) : Type :=\n  (v : {v // v ≠ s}) → Fin (G.degree v)\n\n/-- Stable configurations for which some orientation supplies the required indegree\nat every vertex other than the sink. -/\nnoncomputable def alofiDukesRecurrent {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] (s : V) : Finset (AlofiDukesStable G s) := by\n  classical\n  exact univ.filter fun c => ∃ O : V → V → Bool, alofiDukesIsOrientation G O ∧\n    ∀ v : {v // v ≠ s}, G.degree v ≤ alofiDukesIndegree G O v + c v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are $n^{m-1}m^n$ stable configurations.",
+      "id": "stable-count",
+      "lean_fragment": "    2 * (alofiDukesRecurrent (completeBipartiteGraph (Fin m) (Fin n)) (Sum.inl ⟨0, by omega⟩)).card ≤\n        n ^ (m - 1) * m ^ n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$2\\lvert\\operatorname{Sto}(K_{m,n})\\rvert \\le n^{m-1}m^n,$$",
+      "id": "half-bound",
+      "lean_fragment": "    2 * (alofiDukesRecurrent (completeBipartiteGraph (Fin m) (Fin n)) (Sum.inl ⟨0, by omega⟩)).card ≤\n        n ^ (m - 1) * m ^ n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with equality if and only if $m=2$.",
+      "id": "equality-classification",
+      "lean_fragment": "      (2 * (alofiDukesRecurrent (completeBipartiteGraph (Fin m) (Fin n)) (Sum.inl ⟨0, by omega⟩)).card =\n        n ^ (m - 1) * m ^ n ↔ m = 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1de5c3615fdc20e268de49a9cb721a6cd9a20e4e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives a uniform upper bound of one half and characterizes equality by the first part having size two. Equation (1) separately decides the first part of size one, so these cases give the requested comparison for every positive pair of dimensions.",
+      "credit": "Amal Alofi and Mark Dukes posed Question 6 in arXiv:2411.02667v1, p. 5, and established the m=2 count in the note following Theorem 8, p. 6. The orientation characterization is credited to Chan, Marckert and Selig in Definition 1 and Theorem 2. The general answer has a pinned TrureTuring formalization, result at line 69 of StochasticSandpileBipartiteHalf.lean, subject to the topic repository proof verification.",
+      "motivation": "Question 6 asks how the number of stochastically recurrent stable configurations compares with half of all stable configurations on a complete bipartite graph with a sink in the first part.",
+      "statement": "For all integers $m\\ge 2$ and $n\\ge 1$, let $K_{m,n}$ be the complete bipartite graph with the sink in the part of size $m$. Write $\\operatorname{Sto}(K_{m,n})$ for the set of stochastically recurrent configurations. Determine the comparison asked for in Question 6 by showing that\n\n$$2\\lvert\\operatorname{Sto}(K_{m,n})\\rvert \\le n^{m-1}m^n,$$\n\nwith equality if and only if $m=2$.",
+      "title": "Alofi–Dukes Question 6 on stochastic recurrence in complete bipartite graphs"
+    },
+    "zh": {
+      "contribution": "冻结命题要求对所有第一部大小至少为二、第二部大小为正整数的图，证明随机复发配置数至多为稳定配置数的一半，且等号成立当且仅当第一部大小为二。原文式 (1) 已决定第一部大小为一的情形，合起来回答所有正整数尺寸的比较。",
+      "credit": "原题由 Amal Alofi 与 Mark Dukes 在 2024 年 11 月 4 日的 arXiv:2411.02667v1 第 5 页提出，原文第 6 页定理 8 后的说明给出第一部大小为二的计数。原文定义 1 和定理 2 将定向判据归于 Chan、Marckert 与 Selig。一般答案引用固定 TrureTuring 源码 StochasticSandpileBipartiteHalf.lean 第 69 行的 result，题仓 CI 后续验证该引用。",
+      "motivation": "Alofi 与 Dukes 的第 6 问询问汇点位于第一部的完全二部图上，随机复发稳定配置的数量与全部稳定配置的一半有何大小关系。",
+      "statement": "对任意整数 $m\\ge 2$ 和 $n\\ge 1$，设 $K_{m,n}$ 是完全二部图，汇点位于大小为 $m$ 的部中。记 $\\operatorname{Sto}(K_{m,n})$ 为随机复发配置的集合。证明下式，给出第 6 问所求的比较。\n\n$$2\\lvert\\operatorname{Sto}(K_{m,n})\\rvert \\le n^{m-1}m^n,$$\n\n等号成立当且仅当 $m=2$。",
+      "title": "Alofi–Dukes 第 6 问关于完全二部图的随机复发配置"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-012314-9A53-alofi-2024-stochastic-sandpile-bipartite-half",
+  "review_scope": {
+    "boundary_cases": "Equation (1) gives |Sto|=1 when m=1, hence every stable configuration recurs in that case. The note after Theorem 8 gives equality for m=2. The target includes n=1; no zero-sized part is relevant to the connected graphs of the source.",
+    "correspondence": {
+      "conclusion": "The target proves that twice the recurrent cardinality is at most the stable count, and that equality holds exactly for m=2. For m>2 the inequality is therefore strict.",
+      "correspondence": "Each non-sink height is represented by Fin of its degree, each orientation assigns one direction to every edge, and recurrence is a finite filter using an existential orientation and the universal local inequality. Counting the filter compares the same sets as the paper.",
+      "definitions": "Definition 1 (p. 2), Theorem 2 (p. 3), and Proposition 4 (pp. 3–4) equate stochastic recurrence with a stable non-sink configuration compatible with an orientation. The frozen code implements their definitions using the full graph and its degree.",
+      "hypotheses": "The complete bipartite graph has positive part sizes, with the sink in the first part as specified on p. 3. The target requires m≥2 and n≥1 because equation (1) already handles m=1.",
+      "reviewer": "site-review-5zhRAEgfZZRqTHH3t3SzbxqJWptaPO8dH7pNfmWDnuM",
+      "scope": "The proposition is the general comparison of Question 6 for m≥2 and n≥1, with the resolved m=1 boundary explained in the source. Conjecture 13(i) on log-concavity and 13(ii) on unimodality are separate coefficient questions on p. 9.",
+      "source_statement": "Question 6, printed and PDF p. 5, asks whether the stochastic recurrence count lies above or below half of the stable count shown in equation (1). The manuscript supplies the complete comparison by a weak inequality and an equality characterization on the unresolved dimensions."
+    },
+    "dependencies": "The target imports Mathlib and uses finite graph degrees, Fin, finite dependent functions, and finite filters. Its recurrence definition is justified by the paper orientation criterion. The proof citation uses the registered TrureTuring declaration at commit 127a4c4469f9961df7d842b65d95551a569210a7, with topic verification pending.",
+    "domains": "All admissible integer dimensions are positive natural numbers. Vertices are the disjoint sum Fin m and Fin n with sink Sum.inl zero. The stable assignments are dependent functions on the non-sink subtype.",
+    "nonvacuity": "The admissible range includes K_{2,2}; Example 5 lists four distinct recurrent configurations among eight stable assignments. The graph degrees are positive on the target domain, so stable assignments always exist.",
+    "preparer": "site-publication-1de5c3615fdc20e268de49a9cb721a6cd9a20e4e",
+    "reviewer": "site-review-5zhRAEgfZZRqTHH3t3SzbxqJWptaPO8dH7pNfmWDnuM",
+    "source_sha256": "e5bb7ae3d991660ca1c10b6fc8653e532310b1cf0002409797de30169cb3c0a8",
+    "target_digest": "a0767a3f7c9f35ba1caecb8956f1df052d5d46f1f2f672ab6b11178919e1e4df"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amal Alofi",
+      "Mark Dukes"
+    ],
+    "locator": "arXiv:2411.02667v1, Question 6 and preceding equation (1), printed p. 5 (PDF p. 5).",
+    "path": "README.md",
+    "prior_credit": "Amal Alofi and Mark Dukes pose the general comparison in Question 6. Equation (1) settles the degenerate case with first part of size one. The note after Theorem 8 gives equality when the first part has size two, and Theorem 10 gives the lacking polynomial when the second part has size two.",
+    "revision": "1de5c3615fdc20e268de49a9cb721a6cd9a20e4e",
+    "sha256": "e5bb7ae3d991660ca1c10b6fc8653e532310b1cf0002409797de30169cb3c0a8"
+  },
+  "source_digest": "e5bb7ae3d991660ca1c10b6fc8653e532310b1cf0002409797de30169cb3c0a8",
+  "sources": {
+    "README.md": {
+      "sha256": "e5bb7ae3d991660ca1c10b6fc8653e532310b1cf0002409797de30169cb3c0a8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\nlocal instance alofiDukesDecidableAdj {V W : Type} : DecidableRel (completeBipartiteGraph V W).Adj :=\n  fun v w => inferInstanceAs (Decidable (v.isLeft ∧ w.isRight ∨ v.isRight ∧ w.isLeft))\n\n/-- Each edge has one direction. The value O u v = true directs it from u to v. -/\ndef alofiDukesIsOrientation {V : Type} (G : SimpleGraph V) (O : V → V → Bool) : Prop :=\n  ∀ u v, G.Adj u v → (O u v = true ↔ O v u = false)\n\n/-- The number of edges directed into `v`. -/\ndef alofiDukesIndegree {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (O : V → V → Bool)\n    (v : V) : ℕ :=\n  (univ.filter fun u => G.Adj u v ∧ O u v = true).card\n\n/-- Stable configurations: `0 ≤ c(v) < d(v)` on the non-sink vertices. -/\nabbrev AlofiDukesStable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (s : V) : Type :=\n  (v : {v // v ≠ s}) → Fin (G.degree v)\n\n/-- Stable configurations for which some orientation supplies the required indegree\nat every vertex other than the sink. -/\nnoncomputable def alofiDukesRecurrent {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] (s : V) : Finset (AlofiDukesStable G s) := by\n  classical\n  exact univ.filter fun c => ∃ O : V → V → Bool, alofiDukesIsOrientation G O ∧\n    ∀ v : {v // v ≠ s}, G.degree v ≤ alofiDukesIndegree G O v + c v\n\n/-- For the graph in Question 6 of Alofi and Dukes, at most half of the stable\nconfigurations recur stochastically, with equality exactly when m = 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, (hm : 2 ≤ m) → 1 ≤ n →\n    2 * (alofiDukesRecurrent (completeBipartiteGraph (Fin m) (Fin n)) (Sum.inl ⟨0, by omega⟩)).card ≤\n        n ^ (m - 1) * m ^ n ∧\n      (2 * (alofiDukesRecurrent (completeBipartiteGraph (Fin m) (Fin n)) (Sum.inl ⟨0, by omega⟩)).card =\n        n ^ (m - 1) * m ^ n ↔ m = 2)\n",
+    "state": "preparing",
+    "target_digest": "a0767a3f7c9f35ba1caecb8956f1df052d5d46f1f2f672ab6b11178919e1e4df"
+  },
+  "target_id": "proposition"
+}
