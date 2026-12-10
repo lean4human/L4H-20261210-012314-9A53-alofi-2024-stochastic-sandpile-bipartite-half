@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The original equation (1) already settles m=1 for n≥1, giving a unique stable and recurrent configuration. The target retains n=1 and all m≥2.",
+      "clause": "domain-and-sink",
+      "conclusion": "Each admissible graph receives both comparison conclusions. All choices of sink in the first part are equivalent by permutation of that part.",
+      "definitions": "The graph is completeBipartiteGraph (Fin m) (Fin n), whose vertices have Left and Right tags and whose edges join every pair from opposite parts. The sink is the first left vertex.",
+      "dependencies": "The target uses Mathlib finite sum types, completeBipartiteGraph, and a decidable adjacency relation whose expression is exactly membership in opposite parts.",
+      "hypotheses": "The proofs of the positive bounds permit Fin m to contain zero and ensure both parts are nonempty. No other restrictions are placed on m or n.",
+      "nonvacuity": "The dimensions m=2 and n=2 are admissible, and every admissible graph is connected and has positive vertex degrees.",
+      "quantifiers": "The target quantifies universally over natural m and n, with 2 ≤ m and 1 ≤ n, which is precisely the stated integer domain.",
+      "scope_and_credit": "The graph and sink are specified on p. 3, lines 142–144, of Alofi and Dukes. Question 6 on p. 5 supplies the general comparison, with its already decided m=1 case explained in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n=1, all left non-sink vertices have degree one and hence height zero; right vertices have degree m. This is represented without an extra assumption.",
+      "clause": "stable-configurations",
+      "conclusion": "The dependent function type represents every stable configuration and only those configurations, with one distinct element per assignment of heights.",
+      "definitions": "Fin (G.degree v) represents the integers from zero through degree minus one. The subtype {v // v ≠ s} omits the sink while G.degree v uses the full graph.",
+      "dependencies": "The finite degree and Fin type use Mathlib. The finite dependent function type has a Fintype instance, which permits enumeration in univ.",
+      "hypotheses": "Both graph parts are nonempty, so every non-sink vertex has positive degree. No further constraint, such as a fixed total number of grains, is imposed on stable configurations.",
+      "nonvacuity": "Every non-sink vertex has at least one permitted height, zero, so the configuration type is inhabited throughout the quantified domain.",
+      "quantifiers": "The dependent function has exactly one argument for each vertex distinct from the sink and gives an independent height at each such vertex.",
+      "scope_and_credit": "The definition agrees with the stable configuration paragraph on p. 2, lines 91–94, of Alofi and Dukes, including their strict degree threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition allows edges pointing out of the sink and imposes no height or compatibility requirement on the sink. It applies to n=1 and m=2.",
+      "clause": "recurrence-criterion",
+      "conclusion": "The condition d(v) ≤ in_O(v)+c(v) is equivalent to in_O(v) ≥ d(v)−c(v). Theorem 2 makes existence of such an orientation equivalent to stochastic recurrence.",
+      "definitions": "The Boolean orientation assigns opposite truth values to the two directions on an adjacent pair. Indegree counts adjacent u for which O u v is true, and the recurrent finite set is a filter of all stable assignments.",
+      "dependencies": "Definition 1 and Theorem 2 of the paper supply the mathematical orientation characterization. The Lean target implements it through adjacency and finite filtering.",
+      "hypotheses": "The quantifier over orientations covers every edge, including edges incident to the sink. The compatibility test applies only at non-sink vertices, with full graph degrees.",
+      "nonvacuity": "For example the paper lists four recurrent configurations on K_{2,2} on p. 4. The filter counts each such assignment once even when several orientations witness it.",
+      "quantifiers": "For each stable c the filter requires that one orientation O exists for all edges and that the inequality holds simultaneously for every non-sink vertex.",
+      "scope_and_credit": "Alofi and Dukes credit Chan, Marckert and Selig for Definition 1 and Theorem 2, pp. 2–3. Proposition 4 on pp. 3–4 specializes the criterion to complete bipartite graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=1 the count is one, consistent with equation (1). For n=1 and m≥2 the count is m, consistent with the one right vertex having m allowed heights.",
+      "clause": "stable-count",
+      "conclusion": "The expression n ^ (m - 1) * m ^ n in both numerical conclusions is exactly the total number of stable configurations.",
+      "definitions": "There are m−1 left non-sink vertices with n choices of height each and n right vertices with m choices each. Thus their independent product is n^(m−1) m^n.",
+      "dependencies": "This is the finite product count of the dependent Fin choices in AlofiDukesStable. The target writes the resulting arithmetic expression explicitly.",
+      "hypotheses": "The first part has at least two vertices, and the second at least one. Hence m−1 is ordinary nonnegative subtraction and both factors are positive.",
+      "nonvacuity": "The total is positive for every admissible pair. In the paper example m=n=2 the product is eight, so the comparison with half is well defined.",
+      "quantifiers": "For every admissible pair m,n the claimed denominator counts all stable configurations with the sink in the first part.",
+      "scope_and_credit": "Alofi and Dukes give the stable count as the upper bound in equation (1), p. 5, lines 212–215. The target preserves that same count, with the sink in the first part.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The excluded case m=1 has fraction one by equation (1). For m≥2 the bound includes n=1 and m=2, where the equality classification specifies the outcome.",
+      "clause": "half-bound",
+      "conclusion": "The asserted direction is 2 |Sto(K_{m,n})| ≤ n^(m−1) m^n, exactly the displayed inequality in the frozen manuscript and both translations.",
+      "definitions": "The left hand side is twice the cardinality of the filtered finite set of stable configurations. The right hand side is the total stable count stated in equation (1).",
+      "dependencies": "The numerator uses alofiDukesRecurrent, grounded in Definition 1 and Theorem 2. The denominator uses the stable count from equation (1).",
+      "hypotheses": "The positive graph dimensions ensure the total stable count is positive. The inequality uses multiplication by two, avoiding division or any rounding of natural numbers.",
+      "nonvacuity": "The paper example K_{2,2} has four recurrent states and eight stable states, so the left and right sides both equal eight in an admissible case.",
+      "quantifiers": "The inequality holds for every m≥2 and n≥1 in the universal proposition, with the same sink and recurrent set as the equality clause.",
+      "scope_and_credit": "Question 6, p. 5, asks for the comparison with half and does not state its eventual direction. The frozen target records the answer direction supplied by the pinned TrureTuring result; the question authors retain credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The note following Theorem 8 gives m=2 equality for n≥1. The already resolved m=1 case has fraction one, and all remaining pairs are covered by the equivalence.",
+      "clause": "equality-classification",
+      "conclusion": "The biconditional states equality occurs exactly at m=2. Together with the weak inequality it establishes strict inequality for every m>2, completing the requested comparison.",
+      "definitions": "The numerical equality uses exactly the same recurrent set cardinality and stable count as the preceding inequality. The right side is the condition m = 2 for the first part.",
+      "dependencies": "The equality reuses the same cardinality and product as the bound. TrureTuring claim at lines 62–67 has the identical conjunction and equivalence.",
+      "hypotheses": "All comparisons are in natural numbers with 2 ≤ m and 1 ≤ n. There is no hypothesis n≥2 or symmetry assumption swapping the two parts.",
+      "nonvacuity": "The equality case m=2,n=2 occurs in Example 5. Values m=3,n=1 are also in the domain, so the other branch is meaningful.",
+      "quantifiers": "The equivalence is inside both dimension quantifiers and the positive dimension hypotheses, so each admissible pair must satisfy both implications.",
+      "scope_and_credit": "The note after Theorem 8, p. 6, already gives equality for m=2. Theorem 10 states the lacking polynomial for n=2. The unrestricted answer is assigned to the fixed TrureTuring declaration result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "126d12795892835cd4bbd591a4a0878643f14f31c1f4f168139c93ebbea31588",
+  "repository": "lean4human/L4H-20261210-012314-9A53-alofi-2024-stochastic-sandpile-bipartite-half",
+  "reviewer_operation": "site-review-5zhRAEgfZZRqTHH3t3SzbxqJWptaPO8dH7pNfmWDnuM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target jointly cover the graph and sink convention, every admissible parameter, the stable configurations and their count, the existential orientation and universal non-sink compatibility criterion, the weak half bound, and both directions of the equality classification. The paper’s equation (1) directly gives fraction one when m=1, which is explicitly explained in the manuscript, so the remaining universal target covers the undecided part of Question 6. The same paper’s Conjecture 13(i) and 13(ii) are independently posed questions about the coefficient sequence of the lacking polynomial. The note following Theorem 8 already gives equality for m=2, preserving the authors’ partial credit. Both language versions and the fixed Lean declaration agree with the frozen scope.",
+  "source_digest": "e5bb7ae3d991660ca1c10b6fc8653e532310b1cf0002409797de30169cb3c0a8",
+  "target_id": "proposition"
+}
