@@ -24,6 +24,30 @@
           "value": "这一比较按汇点所在部的大小，判定随机复发配置何时恰占稳定配置的一半，何时严格少于一半。"
         }
       },
+      "review": {
+        "boundary_cases": "Equation (1) gives |Sto|=1 when m=1, hence every stable configuration recurs in that case. The note after Theorem 8 gives equality for m=2. The target includes n=1; no zero-sized part is relevant to the connected graphs of the source.",
+        "correspondence": {
+          "conclusion": "The target proves that twice the recurrent cardinality is at most the stable count, and that equality holds exactly for m=2. For m>2 the inequality is therefore strict.",
+          "correspondence": "Each non-sink height is represented by Fin of its degree, each orientation assigns one direction to every edge, and recurrence is a finite filter using an existential orientation and the universal local inequality. Counting the filter compares the same sets as the paper.",
+          "definitions": "Definition 1 (p. 2), Theorem 2 (p. 3), and Proposition 4 (pp. 3–4) equate stochastic recurrence with a stable non-sink configuration compatible with an orientation. The frozen code implements their definitions using the full graph and its degree.",
+          "hypotheses": "The complete bipartite graph has positive part sizes, with the sink in the first part as specified on p. 3. The target requires m≥2 and n≥1 because equation (1) already handles m=1.",
+          "reviewer": "site-review-5zhRAEgfZZRqTHH3t3SzbxqJWptaPO8dH7pNfmWDnuM",
+          "scope": "The proposition is the general comparison of Question 6 for m≥2 and n≥1, with the resolved m=1 boundary explained in the source. Conjecture 13(i) on log-concavity and 13(ii) on unimodality are separate coefficient questions on p. 9.",
+          "source_statement": "Question 6, printed and PDF p. 5, asks whether the stochastic recurrence count lies above or below half of the stable count shown in equation (1). The manuscript supplies the complete comparison by a weak inequality and an equality characterization on the unresolved dimensions."
+        },
+        "dependencies": "The target imports Mathlib and uses finite graph degrees, Fin, finite dependent functions, and finite filters. Its recurrence definition is justified by the paper orientation criterion. The proof citation uses the registered TrureTuring declaration at commit 127a4c4469f9961df7d842b65d95551a569210a7, with topic verification pending.",
+        "domains": "All admissible integer dimensions are positive natural numbers. Vertices are the disjoint sum Fin m and Fin n with sink Sum.inl zero. The stable assignments are dependent functions on the non-sink subtype.",
+        "evidence": {
+          "audit_sha256": "c1d8a6e46e6fdbc65716ade19ee4a72e564e3b0f8a84ce40090ec92150bef26a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "126d12795892835cd4bbd591a4a0878643f14f31c1f4f168139c93ebbea31588"
+        },
+        "nonvacuity": "The admissible range includes K_{2,2}; Example 5 lists four distinct recurrent configurations among eight stable assignments. The graph degrees are positive on the target domain, so stable assignments always exist.",
+        "preparer": "site-publication-1de5c3615fdc20e268de49a9cb721a6cd9a20e4e",
+        "reviewer": "site-review-5zhRAEgfZZRqTHH3t3SzbxqJWptaPO8dH7pNfmWDnuM",
+        "source_sha256": "e5bb7ae3d991660ca1c10b6fc8653e532310b1cf0002409797de30169cb3c0a8",
+        "target_digest": "a0767a3f7c9f35ba1caecb8956f1df052d5d46f1f2f672ab6b11178919e1e4df"
+      },
       "source": {
         "authors": [
           "Amal Alofi",
@@ -35,7 +59,7 @@
         "revision": "1de5c3615fdc20e268de49a9cb721a6cd9a20e4e",
         "sha256": "e5bb7ae3d991660ca1c10b6fc8653e532310b1cf0002409797de30169cb3c0a8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a0767a3f7c9f35ba1caecb8956f1df052d5d46f1f2f672ab6b11178919e1e4df"
     }
   }
